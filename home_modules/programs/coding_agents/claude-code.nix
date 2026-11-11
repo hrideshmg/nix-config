@@ -2,6 +2,7 @@
   secrets,
   pkgs,
   lib,
+  inputs,
   ...
 }:
 let
@@ -50,10 +51,7 @@ in
       researcher = ./agents/researcher-claude.md;
     };
     marketplaces = {
-      tamatar = fetchGit {
-        url = "git@github.com:gvine-app/tamatar.git";
-        rev = "203682b7330a28fbb51710903bf0484f68fec12a";
-      };
+      tamatar = inputs.tamatar;
     };
     skills = {
       humanizer = ./skills/humanizer;

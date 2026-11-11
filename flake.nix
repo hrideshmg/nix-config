@@ -16,6 +16,11 @@
     mcmojave-hyprcursor.url = "github:libadoxon/mcmojave-hyprcursor";
     claude-code.url = "github:sadjow/claude-code-nix";
     opencode.url = "github:hrideshmg/opencode-nix";
+
+    tamatar = {
+      url = "git+ssh://git@github.com/gvine-app/tamatar";
+      flake = false;
+    };
   };
 
   outputs =

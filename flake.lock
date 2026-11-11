@@ -6,11 +6,11 @@
         "systems": "systems"
       },
       "locked": {
-        "lastModified": 1791489701,
-        "narHash": "sha256-xV5Rhghg6bwwJTmfhPYivbBHqopDahvuVsjGNdQW5BU=",
+        "lastModified": 1794279708,
+        "narHash": "sha256-K+cKtfjmSKhoSfS5nXRR+i8Ija/0htXiLc3o25JXKTU=",
         "owner": "sadjow",
         "repo": "claude-code-nix",
-        "rev": "261b4c79b90c817841230d8a73a38f72fe5a7b96",
+        "rev": "36dfedaa4451a8beb69fe651b1f25920a74c7e5a",
         "type": "github"
       },
       "original": {
@@ -175,11 +175,11 @@
     },
     "nixpkgs": {
       "locked": {
-        "lastModified": 1791366222,
-        "narHash": "sha256-o0N4g6uSOIppU7CGToNvGlMf5vC+B6O6ukFHKY/TKOY=",
+        "lastModified": 1793977579,
+        "narHash": "sha256-WrSODdZFVIs/Hh2NzC0bY+ROByi0bATg8WfePX8dPj8=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "39ad350a0602fa0a58a544344e3e9187526ea45c",
+        "rev": "4fe25e12eb9f4c744966dd3de5a05246cf098601",
         "type": "github"
       },
       "original": {
@@ -280,7 +280,8 @@
         "mcmojave-hyprcursor": "mcmojave-hyprcursor",
         "nixpkgs": "nixpkgs_3",
         "nvim-pkg": "nvim-pkg",
-        "opencode": "opencode"
+        "opencode": "opencode",
+        "tamatar": "tamatar"
       }
     },
     "systems": {
@@ -341,6 +342,22 @@
         "owner": "nix-systems",
         "repo": "default",
         "type": "github"
+      }
+    },
+    "tamatar": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1794334848,
+        "narHash": "sha256-S67icNNLCgDS5W3LkWabnrU5ivji2lJVTzM84awGpvk=",
+        "ref": "refs/heads/main",
+        "rev": "467e805241218c81023a699f804b8c77d33edbb0",
+        "revCount": 247,
+        "type": "git",
+        "url": "ssh://git@github.com/gvine-app/tamatar"
+      },
+      "original": {
+        "type": "git",
+        "url": "ssh://git@github.com/gvine-app/tamatar"
       }
     }
   },
