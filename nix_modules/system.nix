@@ -40,9 +40,14 @@
       "networkmanager"
       "wheel"
       "docker"
+      "uinput"
     ];
     shell = pkgs.fish;
   };
+
+  # /dev/uinput access for the group above (udev rule + group), so desktop
+  # control tools such as computer-use-linux can synthesize mouse input on Wayland.
+  hardware.uinput.enable = true;
 
   nixpkgs.config.allowUnfree = true;
 

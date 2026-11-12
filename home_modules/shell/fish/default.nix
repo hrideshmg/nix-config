@@ -5,7 +5,7 @@
     shellAbbrs = {
       vim = "nvim";
       cdr = "cd (git rev-parse --show-toplevel)";
-      dev = "tmux new-session -s dev claude";
+      dev = "tmux new-session -s dev";
       devt = "tmux attach -t dev";
       devshell = "nix flake init -t github:hrideshmg/nix-templates --refresh";
       rebuild = "rm -f $HOME/.claude/settings.json && nixos-rebuild switch --flake . --sudo";

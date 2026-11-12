@@ -42,6 +42,57 @@ let
       echo -e "''${BAR_COLOR}''${BAR}''${RESET} ''${PCT}% | ''${YELLOW}''${COST_FMT}''${RESET} | ''${MINS}m ''${SECS}s"
     '';
   };
+
+  # agent-sh/computer-use-linux: the plugin's launcher downloads a generic Linux
+  # binary, which NixOS cannot run, so package the release binary here and point
+  # the plugin at it with COMPUTER_USE_LINUX_BIN.
+  computerUseVersion = "0.7.49";
+  # The module only registers marketplaces from its `marketplaces` option, so the
+  # plugin repo is pinned to the same tag as the binary below.
+  computerUseMarketplace = pkgs.fetchFromGitHub {
+    owner = "agent-sh";
+    repo = "computer-use-linux";
+    rev = "v${computerUseVersion}";
+    hash = "sha256-7tjEYla8l86n0OuOJCY0U33qUmpgtV+INEBuTQOGkQE=";
+  };
+  computerUseBin = pkgs.stdenvNoCC.mkDerivation {
+    pname = "computer-use-linux";
+    version = computerUseVersion;
+    src = pkgs.fetchurl {
+      url = "https://github.com/agent-sh/computer-use-linux/releases/download/v${computerUseVersion}/computer-use-linux-x86_64-unknown-linux-gnu";
+      hash = "sha256-dyAtVy/8bhzDCj2N9UJkunm1R/yTQaV0PSk9zP4JbrA=";
+    };
+    dontUnpack = true;
+    nativeBuildInputs = [ pkgs.autoPatchelfHook ];
+    buildInputs = [ pkgs.stdenv.cc.cc.lib ];
+    installPhase = ''
+      install -Dm755 $src $out/bin/computer-use-linux
+    '';
+  };
+  # Its screenshot fallback runs `gnome-screenshot -f FILE`; on Hyprland the
+  # portal route is denied, so answer that call with grim.
+  gnomeScreenshotShim = pkgs.writeShellScriptBin "gnome-screenshot" ''
+    if [ "$1" = "--version" ]; then echo "gnome-screenshot 41.0 (grim shim)"; exit 0; fi
+    if [ "$1" = "-f" ] && [ -n "$2" ]; then exec ${pkgs.grim}/bin/grim "$2"; fi
+    echo "gnome-screenshot shim: unsupported args: $*" >&2
+    exit 2
+  '';
+  computerUse = pkgs.writeShellApplication {
+    name = "computer-use-linux";
+    runtimeInputs = [
+      gnomeScreenshotShim
+      pkgs.wtype
+      pkgs.grim
+      pkgs.slurp
+      pkgs.wl-clipboard
+      pkgs.glib
+      pkgs.at-spi2-core
+    ];
+    text = ''
+      export COMPUTER_USE_LINUX_SCREENSHOT_BACKEND="''${COMPUTER_USE_LINUX_SCREENSHOT_BACKEND:-gnome-screenshot}"
+      exec ${computerUseBin}/bin/computer-use-linux "$@"
+    '';
+  };
 in
 {
   home.packages = [ pkgs.mcp-nixos ];
@@ -52,6 +103,7 @@ in
     };
     marketplaces = {
       tamatar = inputs.tamatar;
+      computer-use-linux = computerUseMarketplace;
     };
     skills = {
       humanizer = ./skills/humanizer;
@@ -75,9 +127,11 @@ in
         ANTHROPIC_MODEL = "claude-sonnet-5-5";
         #ANTHROPIC_DEFAULT_OPUS_MODEL = "claude-opus-4-8";
         #ANTHROPIC_DEFAULT_SONNET_MODEL = "claude-sonnet-4-6";
+        COMPUTER_USE_LINUX_BIN = "${computerUse}/bin/computer-use-linux";
       };
       enabledPlugins = {
         "tamatar@tamatar" = true;
+        "computer-use-linux@computer-use-linux" = true;
       };
       pluginConfigs = {
         "tamatar@tamatar".options.api_endpoint = "https://tamatar.gvine.app";
