@@ -12,6 +12,7 @@
     devenv
 
     # development
+    nodejs
     mprocs
     docker
     python3

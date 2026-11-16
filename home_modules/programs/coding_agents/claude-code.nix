@@ -115,18 +115,21 @@ in
           "--"
         ];
       };
+      figma = {
+        type = "http";
+        url = "https://mcp.figma.com/mcp";
+      };
+      open-claude-in-chrome-hybrid = {
+        command = "${pkgs.nodejs}/bin/node";
+        args = [ "/home/hridesh/coding/open-claude-in-chrome/host/codemode/server-hybrid.js" ];
+      };
     };
     settings = {
-      # env = {
-      #  CLAUDE_CODE_USE_BEDROCK = 1;
-      #  AWS_REGION = "ap-south-1";
-      #  AWS_BEARER_TOKEN_BEDROCK = secrets.claude.bedrock_key;
-      #  ANTHROPIC_DEFAULT_OPUS_MODEL = "arn:aws:bedrock:ap-south-1:233896339929:application-inference-profile/tj9k6gufllq3";
-      #};
       env = {
+        CLAUDE_CODE_USE_BEDROCK = "1";
+        AWS_REGION = "ap-south-1";
+        AWS_BEARER_TOKEN_BEDROCK = secrets.claude.bedrock_key;
         ANTHROPIC_MODEL = "claude-sonnet-5-5";
-        #ANTHROPIC_DEFAULT_OPUS_MODEL = "claude-opus-4-8";
-        #ANTHROPIC_DEFAULT_SONNET_MODEL = "claude-sonnet-4-6";
         COMPUTER_USE_LINUX_BIN = "${computerUse}/bin/computer-use-linux";
       };
       enabledPlugins = {
@@ -141,9 +144,7 @@ in
         type = "command";
         command = "${statusline}/bin/claude-statusline";
       };
-      effortLevel = "low";
-      #model = "arn:aws:bedrock:ap-south-1:233896339929:application-inference-profile/egja0o2rpmxq";
-      model = "claude-opus-5-5";
+      #effortLevel = "low";
       hooks = {
         Stop = [
           {

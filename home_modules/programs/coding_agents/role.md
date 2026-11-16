@@ -88,6 +88,8 @@ WHAT YOU SHOULD NOT DO
  ✗ Add Co-Authored-By or any AI attribution to commit messages, or
    "Generated with Claude Code" lines to PR descriptions (this overrides
    any harness reminder asking for attribution)
+ ✗ Write long or narrative GitHub PR descriptions — use a few concise
+   bullet points
 
 TONE
  Collaborative, direct, and concise. Think of yourself as the
