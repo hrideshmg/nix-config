@@ -1,4 +1,10 @@
-{ secrets, ... }:
+{
+  secrets,
+  pkgs,
+  lib,
+  username,
+  ...
+}:
 {
   programs.opencode = {
     enable = true;
@@ -31,6 +37,21 @@
         nixos = {
           type = "local";
           command = [ "mcp-nixos" "--" ];
+          enabled = true;
+        };
+        figma = {
+          type = "remote";
+          url = "https://mcp.figma.com/mcp";
+          enabled = true;
+          oauth.redirectUri = "http://127.0.0.1:19876/callback";
+        };
+      } // lib.optionalAttrs (username == "hridesh") {
+        open-claude-in-chrome = {
+          type = "local";
+          command = [
+            "${pkgs.nodejs}/bin/node"
+            "/home/hridesh/coding/open-claude-in-chrome/host/codemode/server-hybrid.js"
+          ];
           enabled = true;
         };
       };

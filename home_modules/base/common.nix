@@ -20,6 +20,8 @@
     ngrok
     cloudflared
     jq
+    inputs.tuicr.packages.${pkgs.stdenv.hostPlatform.system}.default
+    inputs.herdr-nix.packages.${pkgs.stdenv.hostPlatform.system}.default
 
     # productivity
     keepassxc

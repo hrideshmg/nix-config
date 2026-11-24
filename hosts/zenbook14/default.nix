@@ -12,6 +12,12 @@
   ];
 
   services.asusd.enable = true;
+  boot.zswap = {
+    enable = true;
+    maxPoolPercent = 25;
+    shrinkerEnabled = true;
+    compressor = "zstd";
+  };
 
   networking.hostName = "zenbook14";
   networking.networkmanager.enable = true;

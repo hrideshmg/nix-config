@@ -37,7 +37,11 @@ let
       BRANCH=""
       git rev-parse --git-dir > /dev/null 2>&1 && BRANCH=" | 🌿 $(git branch --show-current 2>/dev/null)"
 
-      echo -e "''${CYAN}[$MODEL]''${RESET} 📁 ''${DIR##*/}$BRANCH"
+      # Session name: the generated title, or the /rename one.
+      TITLE=$(echo "$input" | jq -r '.session_name // empty')
+      [ -n "$TITLE" ] && TITLE=" | 🏷️ $TITLE"
+
+      echo -e "''${CYAN}[$MODEL]''${RESET} 📁 ''${DIR##*/}$BRANCH$TITLE"
       COST_FMT=$(printf "$%.2f" "$COST")
       echo -e "''${BAR_COLOR}''${BAR}''${RESET} ''${PCT}% | ''${YELLOW}''${COST_FMT}''${RESET} | ''${MINS}m ''${SECS}s"
     '';
@@ -93,11 +97,34 @@ let
       exec ${computerUseBin}/bin/computer-use-linux "$@"
     '';
   };
+
+  # Bare `claude` uses the subscription login; this runs it against Bedrock.
+  # These must not live in settings.env, which overrides the process environment.
+  claudews = pkgs.writeShellScriptBin "claudews" ''
+    export CLAUDE_CODE_USE_BEDROCK=1
+    export AWS_REGION=ap-south-1
+    export AWS_BEARER_TOKEN_BEDROCK=${secrets.claude.bedrock_key}
+    exec claude "$@"
+  '';
 in
 {
-  home.packages = [ pkgs.mcp-nixos ];
+  home.packages = [
+    pkgs.mcp-nixos
+    claudews
+  ];
   programs.claude-code = {
     enable = true;
+    # Disable the built-in Claude in Chrome integration. Its default lives in
+    # ~/.claude.json (mutable state), so force it off with a CLI flag instead.
+    package = pkgs.symlinkJoin {
+      name = "claude-code-no-chrome";
+      paths = [ pkgs.claude-code ];
+      nativeBuildInputs = [ pkgs.makeWrapper ];
+      postBuild = ''
+        wrapProgram $out/bin/claude --add-flags "--no-chrome"
+      '';
+      inherit (pkgs.claude-code) meta;
+    };
     agents = {
       researcher = ./agents/researcher-claude.md;
     };
@@ -107,6 +134,7 @@ in
     };
     skills = {
       humanizer = ./skills/humanizer;
+      herdr = ./skills/herdr;
     };
     mcpServers = {
       nixos = {
@@ -126,9 +154,6 @@ in
     };
     settings = {
       env = {
-        CLAUDE_CODE_USE_BEDROCK = "1";
-        AWS_REGION = "ap-south-1";
-        AWS_BEARER_TOKEN_BEDROCK = secrets.claude.bedrock_key;
         ANTHROPIC_MODEL = "claude-sonnet-5-5";
         COMPUTER_USE_LINUX_BIN = "${computerUse}/bin/computer-use-linux";
       };

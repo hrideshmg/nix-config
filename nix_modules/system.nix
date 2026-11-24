@@ -78,6 +78,8 @@
   ];
 
   programs.fish.enable = true;
+  # Real /lib64 loader so prebuilt binaries (e.g. npm's workerd) can run.
+  programs.nix-ld.enable = true;
   virtualisation.docker.enable = true;
 
   fonts.packages = with pkgs; [
