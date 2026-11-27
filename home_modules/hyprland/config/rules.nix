@@ -12,6 +12,11 @@
       opacity = "1.0 override 1.0 override",
     })
 
+    hl.window_rule({
+      match = { class = "^(foot)$", title = "^herdr: .*" },
+      opacity = "1.0 override 1.0 override",
+    })
+
     hl.window_rule({ match = { class = "^(firefox)$", title = "^(Library)$" }, float = true })
     hl.window_rule({ match = { class = "^(.blueman-manager-wrapped)$" }, float = true })
     hl.window_rule({ match = { class = "^(firefox)$", title = "^(OpenCode)$" }, float = true })

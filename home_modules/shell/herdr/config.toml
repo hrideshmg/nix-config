@@ -1,0 +1,36 @@
+onboarding = false
+
+[ui]
+window_title = "herdr: {workspace}"
+
+[ui.toast]
+delivery = "off"
+
+[ui.sidebar.agents]
+rows = [["state_icon", "machine", "workspace", "tab"], ["terminal_title_stripped"]]
+
+[theme]
+name = "terminal"
+auto_switch = false
+
+# Mimics home_modules/shell/tmux
+[keys]
+prefix = "ctrl+space"
+split_horizontal = "prefix+minus"
+split_vertical = "prefix+backslash"
+close_pane = "prefix+x"
+previous_tab = "alt+h"
+next_tab = "alt+l"
+switch_tab = "alt+1..9"
+resize_pane_left = "prefix+ctrl+h"
+resize_pane_down = "prefix+ctrl+j"
+resize_pane_up = "prefix+ctrl+k"
+resize_pane_right = "prefix+ctrl+l"
+previous_workspace = "alt+k"
+next_workspace = "alt+j"
+rename_tab = "prefix+r"
+resize_mode = "prefix+shift+e"
+focus_pane_left = "ctrl+h"
+focus_pane_down = "ctrl+j"
+focus_pane_up = "ctrl+k"
+focus_pane_right = "ctrl+l"

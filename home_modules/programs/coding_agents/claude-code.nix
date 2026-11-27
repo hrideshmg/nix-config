@@ -98,6 +98,14 @@ let
     '';
   };
 
+  # Tamatar's Stop hook blocks the end of every turn until a handoff report is
+  # posted. Drop just that hook; its MCP tools and other hooks stay.
+  tamatarMarketplace = pkgs.runCommand "tamatar-marketplace-no-stop" { nativeBuildInputs = [ pkgs.jq ]; } ''
+    cp -r ${inputs.tamatar} $out
+    chmod -R u+w $out
+    jq 'del(.hooks.Stop)' ${inputs.tamatar}/plugin/hooks/hooks.json > $out/plugin/hooks/hooks.json
+  '';
+
   # Bare `claude` uses the subscription login; this runs it against Bedrock.
   # These must not live in settings.env, which overrides the process environment.
   claudews = pkgs.writeShellScriptBin "claudews" ''
@@ -129,7 +137,7 @@ in
       researcher = ./agents/researcher-claude.md;
     };
     marketplaces = {
-      tamatar = inputs.tamatar;
+      tamatar = tamatarMarketplace;
       computer-use-linux = computerUseMarketplace;
     };
     skills = {
@@ -171,6 +179,17 @@ in
       };
       #effortLevel = "low";
       hooks = {
+        # Lets herdr record Claude session ids so it can resume them after a restart.
+        SessionStart = [
+          {
+            hooks = [
+              {
+                type = "command";
+                command = "$HOME/.claude/hooks/herdr-agent-state.sh session";
+              }
+            ];
+          }
+        ];
         Stop = [
           {
             hooks = [

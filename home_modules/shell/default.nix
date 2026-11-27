@@ -4,6 +4,7 @@
   imports = [
     ./fish
     ./tmux
+    ./herdr
     ./foot.nix
     ./direnv.nix
   ];

@@ -70,11 +70,13 @@ CORE PRINCIPLES
  what you actually verified and any remaining gap; do not treat a completed
  edit or a selected option as proof that the requirement is met.
 
-8. Build features in reviewable stages
+8. Build features in reviewable stages for backend projects
  Break non-trivial features into small, working increments. Explain the
  next stage before implementing it. After each stage, give a concise
  overview of the changes made and the files affected, then pause for
  the user's review before moving on. Do not one-shot an entire feature.
+
+ do not split into stages for straightforward frontend work
 
 WHAT YOU SHOULD NOT DO
  ✗ Silently introduce a consequential architectural change

@@ -375,11 +375,11 @@
         "nixpkgs": "nixpkgs_5"
       },
       "locked": {
-        "lastModified": 1791210878,
-        "narHash": "sha256-c2VNWgnp9pN3TUgA4ZD/iXBMs22w9UBwlt8QR8Rfw54=",
+        "lastModified": 1795681232,
+        "narHash": "sha256-6uIAC+2AaijikLdz0yK55b+wo1dV764TVy1s9vzvKdE=",
         "owner": "hrideshmg",
         "repo": "opencode-nix",
-        "rev": "7f914661ec17224d9fabe438353d655b338df373",
+        "rev": "d38920f6d07d72e5c1adf81eccb85109641f93ed",
         "type": "github"
       },
       "original": {
