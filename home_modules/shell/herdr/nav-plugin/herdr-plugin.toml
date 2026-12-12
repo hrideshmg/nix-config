@@ -1,0 +1,30 @@
+id = "local.nvim-nav"
+name = "Nvim-aware pane navigation"
+version = "0.1.0"
+min_herdr_version = "0.9.0"
+description = "ctrl+hjkl goes to nvim when it is the foreground process, otherwise focuses the neighbouring pane"
+platforms = ["linux"]
+
+[[actions]]
+id = "left"
+title = "Navigate left"
+contexts = ["pane"]
+command = ["bash", "nav.sh", "left", "h"]
+
+[[actions]]
+id = "down"
+title = "Navigate down"
+contexts = ["pane"]
+command = ["bash", "nav.sh", "down", "j"]
+
+[[actions]]
+id = "up"
+title = "Navigate up"
+contexts = ["pane"]
+command = ["bash", "nav.sh", "up", "k"]
+
+[[actions]]
+id = "right"
+title = "Navigate right"
+contexts = ["pane"]
+command = ["bash", "nav.sh", "right", "l"]

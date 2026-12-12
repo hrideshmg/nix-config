@@ -22,7 +22,20 @@
           # 2 = use the custom dir above
           # 0 = desktop, 1 = system Downloads folder
           "browser.download.folderList" = 2;
+
+          # Required for userChrome.css to load
+          "toolkit.legacyUserProfileCustomizations.stylesheets" = true;
         };
+
+        # Widen pinned tabs
+        userChrome = ''
+          .tabbrowser-tab[pinned] {
+            min-width: 75px !important;
+          }
+          .tab-label-container[pinned] {
+            display: none !important;
+          }
+        '';
       };
     };
   };

@@ -50,7 +50,7 @@
           type = "local";
           command = [
             "${pkgs.nodejs}/bin/node"
-            "/home/hridesh/coding/open-claude-in-chrome/host/codemode/server-hybrid.js"
+            "/home/hridesh/coding/repositories/open-claude-in-chrome/host/codemode/server-hybrid.js"
           ];
           enabled = true;
         };

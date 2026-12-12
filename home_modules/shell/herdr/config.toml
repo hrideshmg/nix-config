@@ -2,12 +2,120 @@ onboarding = false
 
 [ui]
 window_title = "herdr: {workspace}"
+agent_panel_sort = "spaces"
+
+# Layout from testy-cool/herdr-sidebar-config (fork linked by ./default.nix)
+[ui.sidebar.agents]
+row_gap = 0
+rows = [
+  [{ token = "$hs_group", bold = true, dim = false }, { token = "$hs_group_dim", dim = true }],
+  [
+    { token = "$hs_row_working", dim = false },
+    { token = "$hs_row_working_dim", dim = true },
+    { token = "$hs_row_blocked", fg = "#F08080", dim = false },
+    { token = "$hs_row_blocked_dim", dim = true },
+    { token = "$hs_row_done", fg = "#91C788", dim = false },
+    { token = "$hs_row_done_dim", dim = true },
+    { token = "$hs_row_idle", dim = false },
+    { token = "$hs_row_idle_dim", dim = true },
+    { token = "$hs_row_unknown", dim = false },
+    { token = "$hs_row_unknown_dim", dim = true },
+    "machine",
+    { token = "$hs_row_logo", dim = false },
+    { token = "$hs_row_logo_kimchi", fg = "#FF521D", dim = false },
+    { token = "$hs_row_logo_dim", dim = true },
+  ],
+  [{ token = "$hs_row_task", dim = false }, { token = "$hs_row_task_dim", dim = true }],
+  [{ token = "$hs_gap" }],
+]
+
+[ui.sidebar.agents.rows_by_agent]
+agy = [
+  [{ token = "$hs_group", bold = true, dim = false }, { token = "$hs_group_dim", dim = true }],
+  [
+    { token = "$hs_row_working", fg = "#6EA8FE", dim = false },
+    { token = "$hs_row_working_dim", dim = true },
+    { token = "$hs_row_blocked", fg = "#F08080", dim = false },
+    { token = "$hs_row_blocked_dim", dim = true },
+    { token = "$hs_row_done", fg = "#91C788", dim = false },
+    { token = "$hs_row_done_dim", dim = true },
+    { token = "$hs_row_idle", fg = "#6EA8FE", dim = false },
+    { token = "$hs_row_idle_dim", dim = true },
+    { token = "$hs_row_unknown", fg = "#6EA8FE", dim = false },
+    { token = "$hs_row_unknown_dim", dim = true },
+    "machine",
+    { token = "$hs_row_logo", fg = "#6EA8FE", dim = false },
+    { token = "$hs_row_logo_dim", dim = true },
+  ],
+  [{ token = "$hs_row_task", dim = false }, { token = "$hs_row_task_dim", dim = true }],
+  [{ token = "$hs_gap" }],
+]
+claude = [
+  [{ token = "$hs_group", bold = true, dim = false }, { token = "$hs_group_dim", dim = true }],
+  [
+    { token = "$hs_row_working", fg = "#E68A67", dim = false },
+    { token = "$hs_row_working_dim", dim = true },
+    { token = "$hs_row_blocked", fg = "#F08080", dim = false },
+    { token = "$hs_row_blocked_dim", dim = true },
+    { token = "$hs_row_done", fg = "#91C788", dim = false },
+    { token = "$hs_row_done_dim", dim = true },
+    { token = "$hs_row_idle", dim = false },
+    { token = "$hs_row_idle_dim", dim = true },
+    { token = "$hs_row_unknown", dim = false },
+    { token = "$hs_row_unknown_dim", dim = true },
+    "machine",
+    { token = "$hs_row_logo", fg = "#E68A67", dim = false },
+    { token = "$hs_row_logo_dim", dim = true },
+  ],
+  [{ token = "$hs_row_task", dim = false }, { token = "$hs_row_task_dim", dim = true }],
+  [{ token = "$hs_gap" }],
+]
+codex = [
+  [{ token = "$hs_group", bold = true, dim = false }, { token = "$hs_group_dim", dim = true }],
+  [
+    { token = "$hs_row_working", fg = "#A78BFA", dim = false },
+    { token = "$hs_row_working_dim", dim = true },
+    { token = "$hs_row_blocked", fg = "#F08080", dim = false },
+    { token = "$hs_row_blocked_dim", dim = true },
+    { token = "$hs_row_done", fg = "#91C788", dim = false },
+    { token = "$hs_row_done_dim", dim = true },
+    { token = "$hs_row_idle", dim = false },
+    { token = "$hs_row_idle_dim", dim = true },
+    { token = "$hs_row_unknown", dim = false },
+    { token = "$hs_row_unknown_dim", dim = true },
+    "machine",
+    { token = "$hs_row_logo", fg = "#A78BFA", dim = false },
+    { token = "$hs_row_logo_dim", dim = true },
+  ],
+  [{ token = "$hs_row_task", dim = false }, { token = "$hs_row_task_dim", dim = true }],
+  [{ token = "$hs_gap" }],
+]
+hermes = [
+  [{ token = "$hs_group", bold = true, dim = false }, { token = "$hs_group_dim", dim = true }],
+  [
+    { token = "$hs_row_working", fg = "#F5A623", dim = false },
+    { token = "$hs_row_working_dim", dim = true },
+    { token = "$hs_row_blocked", fg = "#F08080", dim = false },
+    { token = "$hs_row_blocked_dim", dim = true },
+    { token = "$hs_row_done", fg = "#91C788", dim = false },
+    { token = "$hs_row_done_dim", dim = true },
+    { token = "$hs_row_idle", fg = "#F5A623", dim = false },
+    { token = "$hs_row_idle_dim", dim = true },
+    { token = "$hs_row_unknown", fg = "#F5A623", dim = false },
+    { token = "$hs_row_unknown_dim", dim = true },
+    "machine",
+    { token = "$hs_row_logo", fg = "#F5A623", dim = false },
+    { token = "$hs_row_logo_dim", dim = true },
+  ],
+  [{ token = "$hs_row_task", dim = false }, { token = "$hs_row_task_dim", dim = true }],
+  [{ token = "$hs_gap" }],
+]
 
 [ui.toast]
 delivery = "off"
 
-[ui.sidebar.agents]
-rows = [["state_icon", "machine", "workspace", "tab"], ["terminal_title_stripped"]]
+[worktrees]
+directory = "~/coding/work/worktrees"
 
 [theme]
 name = "terminal"
@@ -26,11 +134,34 @@ resize_pane_left = "prefix+ctrl+h"
 resize_pane_down = "prefix+ctrl+j"
 resize_pane_up = "prefix+ctrl+k"
 resize_pane_right = "prefix+ctrl+l"
-previous_workspace = "alt+k"
-next_workspace = "alt+j"
+previous_agent = "alt+k"
+next_agent = "alt+j"
+previous_workspace = "alt+shift+k"
+next_workspace = "alt+shift+j"
 rename_tab = "prefix+r"
+rename_workspace = "prefix+shift+r"
 resize_mode = "prefix+shift+e"
-focus_pane_left = "ctrl+h"
-focus_pane_down = "ctrl+j"
-focus_pane_up = "ctrl+k"
-focus_pane_right = "ctrl+l"
+
+[[keys.command]]
+key = "ctrl+h"
+type = "plugin_action"
+command = "local.nvim-nav.left"
+description = "focus left (nvim-aware)"
+
+[[keys.command]]
+key = "ctrl+j"
+type = "plugin_action"
+command = "local.nvim-nav.down"
+description = "focus down (nvim-aware)"
+
+[[keys.command]]
+key = "ctrl+k"
+type = "plugin_action"
+command = "local.nvim-nav.up"
+description = "focus up (nvim-aware)"
+
+[[keys.command]]
+key = "ctrl+l"
+type = "plugin_action"
+command = "local.nvim-nav.right"
+description = "focus right (nvim-aware)"

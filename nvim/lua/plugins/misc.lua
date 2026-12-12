@@ -129,7 +129,7 @@ return {
       },
     },
   },
-  -- Tmux integration
+  -- Tmux / herdr integration
   {
     'christoomey/vim-tmux-navigator',
     cmd = {
@@ -139,12 +139,30 @@ return {
       'TmuxNavigateRight',
       'TmuxNavigatePrevious',
     },
-    keys = {
-      { '<c-h>', '<cmd><C-U>TmuxNavigateLeft<cr>' },
-      { '<c-j>', '<cmd><C-U>TmuxNavigateDown<cr>' },
-      { '<c-k>', '<cmd><C-U>TmuxNavigateUp<cr>' },
-      { '<c-l>', '<cmd><C-U>TmuxNavigateRight<cr>' },
-      { '<c-\\>', '<cmd><C-U>TmuxNavigatePrevious<cr>' },
-    },
+    keys = (function()
+      -- Under herdr (and not tmux), move between nvim windows and fall through
+      -- to herdr's pane focus at the edge. Herdr's own ctrl+hjkl bindings are
+      -- removed so these keys reach nvim.
+      local function navigate(dir, wincmd, tmux_cmd)
+        return function()
+          if vim.env.TMUX or not vim.env.HERDR_ENV then
+            vim.cmd(tmux_cmd)
+            return
+          end
+          local win = vim.api.nvim_get_current_win()
+          vim.cmd('wincmd ' .. wincmd)
+          if vim.api.nvim_get_current_win() == win then
+            vim.system { 'herdr', 'pane', 'focus', '--current', '--direction', dir }
+          end
+        end
+      end
+      return {
+        { '<c-h>', navigate('left', 'h', 'TmuxNavigateLeft') },
+        { '<c-j>', navigate('down', 'j', 'TmuxNavigateDown') },
+        { '<c-k>', navigate('up', 'k', 'TmuxNavigateUp') },
+        { '<c-l>', navigate('right', 'l', 'TmuxNavigateRight') },
+        { '<c-\\>', '<cmd><C-U>TmuxNavigatePrevious<cr>' },
+      }
+    end)(),
   },
 }

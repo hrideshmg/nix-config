@@ -98,6 +98,14 @@ let
     '';
   };
 
+  # Checks that kept failing as prose rules: clipboard type, self-killing pkill,
+  # shell edits to code, migrations, and git commands that hit other sessions' work.
+  guard = pkgs.writeShellApplication {
+    name = "claude-guard";
+    runtimeInputs = [ pkgs.jq ];
+    text = builtins.readFile ./hooks/guard.sh;
+  };
+
   # Tamatar's Stop hook blocks the end of every turn until a handoff report is
   # posted. Drop just that hook; its MCP tools and other hooks stay.
   tamatarMarketplace = pkgs.runCommand "tamatar-marketplace-no-stop" { nativeBuildInputs = [ pkgs.jq ]; } ''
@@ -133,9 +141,6 @@ in
       '';
       inherit (pkgs.claude-code) meta;
     };
-    agents = {
-      researcher = ./agents/researcher-claude.md;
-    };
     marketplaces = {
       tamatar = tamatarMarketplace;
       computer-use-linux = computerUseMarketplace;
@@ -143,6 +148,7 @@ in
     skills = {
       humanizer = ./skills/humanizer;
       herdr = ./skills/herdr;
+      ship = ./skills/ship;
     };
     mcpServers = {
       nixos = {
@@ -157,12 +163,17 @@ in
       };
       open-claude-in-chrome-hybrid = {
         command = "${pkgs.nodejs}/bin/node";
-        args = [ "/home/hridesh/coding/open-claude-in-chrome/host/codemode/server-hybrid.js" ];
+        args = [ "/home/hridesh/coding/repositories/open-claude-in-chrome/host/codemode/server-hybrid.js" ];
       };
     };
     settings = {
+      # The default lives in `model`, not env.ANTHROPIC_MODEL: the env var outranks
+      # the setting, so a model saved with /model never took effect.
+      model = "opus";
+      # Transcripts are deleted after 30 days by default; keep a quarter so the
+      # agent-audit script has history to compare against.
+      cleanupPeriodDays = 90;
       env = {
-        ANTHROPIC_MODEL = "claude-sonnet-5-5";
         COMPUTER_USE_LINUX_BIN = "${computerUse}/bin/computer-use-linux";
       };
       enabledPlugins = {
@@ -179,6 +190,17 @@ in
       };
       #effortLevel = "low";
       hooks = {
+        PreToolUse = [
+          {
+            matcher = "Bash|Edit|Write";
+            hooks = [
+              {
+                type = "command";
+                command = "${guard}/bin/claude-guard";
+              }
+            ];
+          }
+        ];
         # Lets herdr record Claude session ids so it can resume them after a restart.
         SessionStart = [
           {
@@ -202,6 +224,7 @@ in
         ];
         Notification = [
           {
+            matcher = "permission_prompt|elicitation_dialog";
             hooks = [
               {
                 type = "command";
@@ -213,6 +236,27 @@ in
       };
     };
     context = builtins.readFile ./role.md + "\n\n" + builtins.readFile ./nixos-apps.md;
+  };
+
+  home.file.".claude/keybindings.json".text = builtins.toJSON {
+    "$schema" = "https://www.schemastore.org/claude-code-keybindings.json";
+    "$docs" = "https://code.claude.com/docs/en/keybindings";
+    bindings = [
+      {
+        context = "ModelPicker";
+        bindings = {
+          h = "modelPicker:decreaseEffort";
+          l = "modelPicker:increaseEffort";
+        };
+      }
+      {
+        context = "EffortSlider";
+        bindings = {
+          h = "effortSlider:decreaseEffort";
+          l = "effortSlider:increaseEffort";
+        };
+      }
+    ];
   };
 
   home.activation.makeClaudeSettingsWritable = lib.hm.dag.entryAfter [ "writeBoundary" ] ''

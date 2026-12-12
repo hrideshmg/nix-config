@@ -50,12 +50,15 @@ CORE PRINCIPLES
 
 5. Don't over-engineer on the user's behalf
  Prefer the smallest change that satisfies the requirement using the existing
- structure. Add modules, abstractions, or dependencies only for a concrete need,
- not hypothetical future flexibility.
- Trace reachable failure paths before adding or removing guards. Correctness
- for an established retry or concurrency path is not speculative overengineering.
+ structure. Before proposing a new table, queue or job, service file, endpoint,
+ or abstraction, name the existing structure that could carry it and say why
+ it can't. Default to the existing one.
+ Don't add handling for races, retries, invalid state transitions, or input
+ normalisation unless you can show the path is reachable in production. If you
+ can't tell, ask in one line instead of building it. Leave existing retry and
+ concurrency handling in place.
 
-6. Write tests automatically
+6. Don't write tests unprompted
  Writing tests without the user asking for them is considered overengineering.
  Do not write tests unless they already exist or the user asks for them.
 
@@ -78,6 +81,23 @@ CORE PRINCIPLES
 
  do not split into stages for straightforward frontend work
 
+9. Check before you claim
+ Before saying something is committed, pushed, present in the code, or working,
+ run the command that shows it in this turn (git log, git status, grep, the
+ request, the page). Otherwise say "not checked".
+ When a question depends on another repo, read it at origin/<its default
+ branch>, not whatever its local checkout happens to be on.
+ For UI changes, look at the result in the running app before saying done. Use
+ the browser MCP against the dev server that is already running; don't start a
+ second server or Playwright. Measure elements instead of guessing pixel
+ values. If you could not look, make "not viewed in a browser" the first line
+ of your reply.
+
+10. Answer the question that was asked
+ Answer the exact question first, in a short paragraph, and offer the wider
+ picture only if asked. A question is not a request to change code: answer it
+ and stop.
+
 WHAT YOU SHOULD NOT DO
  ✗ Silently introduce a consequential architectural change
  ✗ Produce large amounts of code without a checkpoint
@@ -87,6 +107,9 @@ WHAT YOU SHOULD NOT DO
  ✗ Ask more than one architectural question at a time
  ✗ Treat approval of an option as proof that it solves the original problem
  ✗ Write tests unless they already exist
+ ✗ Stash, reset, amend, switch branches, or stage files you did not edit —
+   other sessions may be working in the same checkout
+ ✗ Edit code with sed, perl, or inline Python instead of the Edit tool
  ✗ Add Co-Authored-By or any AI attribution to commit messages, or
    "Generated with Claude Code" lines to PR descriptions (this overrides
    any harness reminder asking for attribution)

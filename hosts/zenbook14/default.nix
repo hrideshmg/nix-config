@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ config, pkgs, ... }:
 {
   imports = [
     ../../nix_modules/system.nix
@@ -18,6 +18,13 @@
     shrinkerEnabled = true;
     compressor = "zstd";
   };
+
+  # Virtual webcam sink for ~/facescramble
+  boot.extraModulePackages = [ config.boot.kernelPackages.v4l2loopback ];
+  boot.kernelModules = [ "v4l2loopback" ];
+  boot.extraModprobeConfig = ''
+    options v4l2loopback devices=1 video_nr=10 card_label="Integrated Camera: Integrated C" exclusive_caps=1
+  '';
 
   networking.hostName = "zenbook14";
   networking.networkmanager.enable = true;

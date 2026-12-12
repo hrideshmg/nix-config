@@ -1,5 +1,8 @@
 { secrets, ... }:
 {
+  # Node's default heap limit (~2.2 GB) is too small for tsc on large projects such as tal-ai-work.
+  home.sessionVariables.NODE_OPTIONS = "--max-old-space-size=4096";
+
   programs.fish = {
     enable = true;
     shellAbbrs = {

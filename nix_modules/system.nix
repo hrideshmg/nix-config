@@ -95,6 +95,8 @@
     pulse.enable = true;
   };
 
+  services.speechd.enable = false;
+
   security.polkit.enable = true;
   boot.supportedFilesystems = [ "ntfs" ];
 
