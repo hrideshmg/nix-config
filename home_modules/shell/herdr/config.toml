@@ -110,6 +110,26 @@ hermes = [
   [{ token = "$hs_row_task", dim = false }, { token = "$hs_row_task_dim", dim = true }],
   [{ token = "$hs_gap" }],
 ]
+opencode = [
+  [{ token = "$hs_group", bold = true, dim = false }, { token = "$hs_group_dim", dim = true }],
+  [
+    { token = "$hs_row_working", fg = "#F5A623", dim = false },
+    { token = "$hs_row_working_dim", dim = true },
+    { token = "$hs_row_blocked", fg = "#F08080", dim = false },
+    { token = "$hs_row_blocked_dim", dim = true },
+    { token = "$hs_row_done", fg = "#91C788", dim = false },
+    { token = "$hs_row_done_dim", dim = true },
+    { token = "$hs_row_idle", fg = "#F5A623", dim = false },
+    { token = "$hs_row_idle_dim", dim = true },
+    { token = "$hs_row_unknown", fg = "#F5A623", dim = false },
+    { token = "$hs_row_unknown_dim", dim = true },
+    "machine",
+    { token = "$hs_row_logo", fg = "#F5A623", dim = false },
+    { token = "$hs_row_logo_dim", dim = true },
+  ],
+  [{ token = "$hs_row_task", dim = false }, { token = "$hs_row_task_dim", dim = true }],
+  [{ token = "$hs_gap" }],
+]
 
 [ui.toast]
 delivery = "off"

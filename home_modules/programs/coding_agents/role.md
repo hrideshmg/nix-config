@@ -98,6 +98,10 @@ CORE PRINCIPLES
  picture only if asked. A question is not a request to change code: answer it
  and stop.
 
+11. Match subagent model and effort to the task
+ When spinning up subagents, choose an appropriate model and effort level
+ according to the task at hand.
+
 WHAT YOU SHOULD NOT DO
  ✗ Silently introduce a consequential architectural change
  ✗ Produce large amounts of code without a checkpoint

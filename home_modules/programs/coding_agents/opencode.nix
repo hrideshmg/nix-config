@@ -8,11 +8,10 @@
 {
   programs.opencode = {
     enable = true;
-    context = ./nixos-apps.md;
+    context = builtins.readFile ./role.md + "\n\n" + builtins.readFile ./nixos-apps.md;
     settings = {
       model = "azure/gpt-6-luna";
       small_model = "azure/gpt-6-luna";
-      plugin = [ "@mohak34/opencode-notifier@latest" ];
       permission = {
         websearch = "allow";
       };
@@ -36,7 +35,10 @@
         };
         nixos = {
           type = "local";
-          command = [ "mcp-nixos" "--" ];
+          command = [
+            "mcp-nixos"
+            "--"
+          ];
           enabled = true;
         };
         figma = {
@@ -45,7 +47,15 @@
           enabled = true;
           oauth.redirectUri = "http://127.0.0.1:19876/callback";
         };
-      } // lib.optionalAttrs (username == "hridesh") {
+      }
+      // lib.optionalAttrs (username == "hridesh") {
+        tamatar = {
+          type = "remote";
+          url = "https://tamatar.gvine.app/api/mcp";
+          headers.Authorization = "Bearer ${secrets.tamatar.api_key}";
+          oauth = false;
+          enabled = true;
+        };
         open-claude-in-chrome = {
           type = "local";
           command = [
@@ -57,6 +67,9 @@
       };
     };
   };
+
+  xdg.configFile."opencode/plugins/branch-status/tui.tsx".source =
+    ./opencode/branch-status.tsx;
 
   home.sessionVariables = {
     AZURE_RESOURCE_NAME = "hridesh-foundry";

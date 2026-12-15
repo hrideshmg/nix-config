@@ -108,11 +108,13 @@ let
 
   # Tamatar's Stop hook blocks the end of every turn until a handoff report is
   # posted. Drop just that hook; its MCP tools and other hooks stay.
-  tamatarMarketplace = pkgs.runCommand "tamatar-marketplace-no-stop" { nativeBuildInputs = [ pkgs.jq ]; } ''
-    cp -r ${inputs.tamatar} $out
-    chmod -R u+w $out
-    jq 'del(.hooks.Stop)' ${inputs.tamatar}/plugin/hooks/hooks.json > $out/plugin/hooks/hooks.json
-  '';
+  tamatarMarketplace =
+    pkgs.runCommand "tamatar-marketplace-no-stop" { nativeBuildInputs = [ pkgs.jq ]; }
+      ''
+        cp -r ${inputs.tamatar} $out
+        chmod -R u+w $out
+        jq 'del(.hooks.Stop)' ${inputs.tamatar}/plugin/hooks/hooks.json > $out/plugin/hooks/hooks.json
+      '';
 
   # Bare `claude` uses the subscription login; this runs it against Bedrock.
   # These must not live in settings.env, which overrides the process environment.
@@ -169,7 +171,7 @@ in
     settings = {
       # The default lives in `model`, not env.ANTHROPIC_MODEL: the env var outranks
       # the setting, so a model saved with /model never took effect.
-      model = "opus";
+      model = "sonnet";
       # Transcripts are deleted after 30 days by default; keep a quarter so the
       # agent-audit script has history to compare against.
       cleanupPeriodDays = 90;

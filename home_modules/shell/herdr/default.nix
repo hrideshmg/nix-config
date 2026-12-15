@@ -30,6 +30,7 @@ let
 in
 {
   xdg.configFile."herdr/config.toml".source = ./config.toml;
+  xdg.configFile."herdr/agent-detection/opencode.toml".source = ./agent-detection/opencode.toml;
 
   # Herdr keeps its plugin registry in a mutable plugins.json, so link the
   # pinned store path into it rather than managing the file. Plugin settings
