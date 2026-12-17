@@ -1,7 +1,7 @@
 id = "opencode"
-version = "2026.12.14.1"
+version = "2026.12.16.1"
 min_engine_version = 1
-updated_at = "2026-12-14T00:00:00Z"
+updated_at = "2026-12-16T00:00:00Z"
 aliases = ["open-code", "herdr:opencode"]
 
 [[rules]]
@@ -11,7 +11,7 @@ priority = 300
 region = "whole_recent"
 visible_blocker = true
 any = [
-  { contains = ["△ Permission required"] },
+  { line_regex = ['^\s*△ Permission required\s*$'] },
   { contains = ["esc dismiss"], any = [{ contains = ["enter confirm"] }, { contains = ["enter submit"] }, { contains = ["enter toggle"] }], all = [{ any = [{ contains = ["↑↓ select"] }, { contains = ["⇆ tab"] }] }] },
 ]
 
@@ -21,14 +21,8 @@ state = "working"
 priority = 110
 region = "whole_recent"
 visible_working = true
-any = [
-  { contains = ["esc to interrupt"] },
-  { contains = ["ctrl+c to interrupt"] },
-  { contains = ["press esc to interrupt"] },
-  { line_regex = ['(?i).*opencode.*esc (again to )?interrupt'] },
-  { contains = ["esc interrupt"] },
-  { contains = ["esc stop"] },
-]
+# Match standalone hints on narrow panes, not shortcuts mentioned in chat.
+line_regex = ['(?i)^\s*(press )?(esc|ctrl\+c) (again )?(to )?(interrupt|stop)\s*$']
 
 [[rules]]
 id = "progress_bar_working"
@@ -36,4 +30,4 @@ state = "working"
 priority = 100
 region = "whole_recent"
 visible_working = true
-regex = ['(■|⬝){4,}']
+line_regex = ['^\s*[■⬝]{4,}(\s|$)']

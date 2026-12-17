@@ -8,6 +8,26 @@
 {
   programs.opencode = {
     enable = true;
+    # opencode's native clipboard layer dlopens libwayland/libxcb at runtime; the
+    # prebuilt binary has no RUNPATH, so without this Ctrl+V reports
+    # "Clipboard read is not supported on this system".
+    package = pkgs.symlinkJoin {
+      name = "opencode-wrapped";
+      paths = [ pkgs.opencode ];
+      nativeBuildInputs = [ pkgs.makeWrapper ];
+      postBuild = ''
+        wrapProgram $out/bin/opencode \
+          --prefix LD_LIBRARY_PATH : ${
+            lib.makeLibraryPath [
+              pkgs.wayland
+              pkgs.libxcb
+              pkgs.libxau
+              pkgs.libxdmcp
+            ]
+          }
+      '';
+      inherit (pkgs.opencode) meta;
+    };
     context = builtins.readFile ./role.md + "\n\n" + builtins.readFile ./nixos-apps.md;
     settings = {
       model = "azure/gpt-6-luna";

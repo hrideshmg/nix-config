@@ -1,4 +1,5 @@
 {
+  config,
   secrets,
   pkgs,
   lib,
@@ -116,16 +117,36 @@ let
         jq 'del(.hooks.Stop)' ${inputs.tamatar}/plugin/hooks/hooks.json > $out/plugin/hooks/hooks.json
       '';
 
+  # Patch after autoPatchelf so we can boot the candidate before installing it.
+  claudeLive = pkgs.claude-code.overrideAttrs (old: {
+    postPhases = (old.postPhases or [ ]) ++ [ "patchThinking" ];
+    patchThinking = ''
+      binary="$out/bin/.claude-unwrapped"
+      candidate="$TMPDIR/claude-live"
+      if ${pkgs.python3}/bin/python ${./claude-live-thinking.py} "$binary" "$candidate" \
+        && HOME="$TMPDIR" timeout 20 "$candidate" --version; then
+        mv "$candidate" "$binary"
+      else
+        echo "warning: live thinking unsupported; keeping stock Claude Code" >&2
+      fi
+    '';
+  });
+
+  claudeBin = "${config.programs.claude-code.finalPackage}/bin/claude";
+
   # Bare `claude` uses the subscription login; this runs it against Bedrock.
   # These must not live in settings.env, which overrides the process environment.
   claudews = pkgs.writeShellScriptBin "claudews" ''
     export CLAUDE_CODE_USE_BEDROCK=1
     export AWS_REGION=ap-south-1
     export AWS_BEARER_TOKEN_BEDROCK=${secrets.claude.bedrock_key}
-    exec claude "$@"
+    exec ${claudeBin} "$@"
   '';
 in
 {
+  # Prefer the managed build even when the native installer owns ~/.local/bin/claude.
+  home.shellAliases.claude = claudeBin;
+
   home.packages = [
     pkgs.mcp-nixos
     claudews
@@ -136,7 +157,7 @@ in
     # ~/.claude.json (mutable state), so force it off with a CLI flag instead.
     package = pkgs.symlinkJoin {
       name = "claude-code-no-chrome";
-      paths = [ pkgs.claude-code ];
+      paths = [ claudeLive ];
       nativeBuildInputs = [ pkgs.makeWrapper ];
       postBuild = ''
         wrapProgram $out/bin/claude --add-flags "--no-chrome"
@@ -151,6 +172,7 @@ in
       humanizer = ./skills/humanizer;
       herdr = ./skills/herdr;
       ship = ./skills/ship;
+      socratic-tutor = ./skills/socratic-tutor;
     };
     mcpServers = {
       nixos = {

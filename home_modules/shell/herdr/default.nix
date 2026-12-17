@@ -32,6 +32,13 @@ in
   xdg.configFile."herdr/config.toml".source = ./config.toml;
   xdg.configFile."herdr/agent-detection/opencode.toml".source = ./agent-detection/opencode.toml;
 
+  # Let Herdr merge its TUI plugin into OpenCode's mutable cli.json.
+  home.activation.herdrOpenCode = lib.hm.dag.entryAfter [ "linkGeneration" ] ''
+    if ! ${herdr}/bin/herdr integration status | ${pkgs.gnugrep}/bin/grep '^opencode: current ' >/dev/null; then
+      run ${herdr}/bin/herdr integration install opencode
+    fi
+  '';
+
   # Herdr keeps its plugin registry in a mutable plugins.json, so link the
   # pinned store path into it rather than managing the file. Plugin settings
   # ($XDG_CONFIG_HOME/herdr/plugins/config/) stay mutable for the settings UI.

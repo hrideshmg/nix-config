@@ -74,6 +74,25 @@ in
       hl.bind(mainMod .. " + SHIFT + " .. key, hl.dsp.window.move({ workspace = workspace }))
     end
 
+    -- open-claude-in-chrome offscreen mode (its set_offscreen tool) parks the
+    -- agent's browser on workspace "ocic-agent", on the invisible OCIC-HEADLESS
+    -- monitor. This swaps it onto the monitor you're on to watch it, and swaps
+    -- it back on the next press (also after you've switched away from it,
+    -- which you shouldn't stay on: hidden on a real monitor it stops
+    -- rendering and the agent stalls). Does nothing when offscreen mode is off.
+    hl.bind(mainMod .. " + G", function()
+      local ws = hl.get_workspace("name:ocic-agent")
+      if ws == nil or hl.get_monitor("OCIC-HEADLESS") == nil then return end
+      if ws.monitor.name == "OCIC-HEADLESS" then
+        hl.dispatch(hl.dsp.workspace.swap_monitors({ monitor1 = hl.get_active_monitor().name, monitor2 = "OCIC-HEADLESS" }))
+      else
+        local here = ws.monitor.name
+        hl.dispatch(hl.dsp.focus({ workspace = "name:ocic-agent" }))
+        hl.dispatch(hl.dsp.workspace.swap_monitors({ monitor1 = here, monitor2 = "OCIC-HEADLESS" }))
+        hl.dispatch(hl.dsp.focus({ monitor = here }))
+      end
+    end)
+
     hl.bind(mainMod .. " + Down", hl.dsp.exec_cmd("brightnessctl --min-value=2 s 3%- -n 1"), { repeating = true })
     hl.bind(mainMod .. " + Up", hl.dsp.exec_cmd("brightnessctl s +3% -n 1"), { repeating = true })
 
