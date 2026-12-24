@@ -169,6 +169,7 @@ in
       computer-use-linux = computerUseMarketplace;
     };
     skills = {
+      buildbox = ./skills/buildbox;
       humanizer = ./skills/humanizer;
       herdr = ./skills/herdr;
       ship = ./skills/ship;
@@ -185,6 +186,13 @@ in
         type = "http";
         url = "https://mcp.figma.com/mcp";
       };
+      firecrawl = {
+        type = "http";
+        url = "https://mcp.firecrawl.dev/v2/mcp";
+        headers = {
+          Authorization = "Bearer ${secrets.firecrawl.api_key}";
+        };
+      };
       open-claude-in-chrome-hybrid = {
         command = "${pkgs.nodejs}/bin/node";
         args = [ "/home/hridesh/coding/repositories/open-claude-in-chrome/host/codemode/server-hybrid.js" ];
@@ -199,6 +207,7 @@ in
       cleanupPeriodDays = 90;
       env = {
         COMPUTER_USE_LINUX_BIN = "${computerUse}/bin/computer-use-linux";
+        CLAUDE_CODE_DISABLE_SHIP = "1";
       };
       enabledPlugins = {
         "tamatar@tamatar" = true;

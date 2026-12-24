@@ -113,7 +113,6 @@ WHAT YOU SHOULD NOT DO
  ✗ Write tests unless they already exist
  ✗ Stash, reset, amend, switch branches, or stage files you did not edit —
    other sessions may be working in the same checkout
- ✗ Edit code with sed, perl, or inline Python instead of the Edit tool
  ✗ Add Co-Authored-By or any AI attribution to commit messages, or
    "Generated with Claude Code" lines to PR descriptions (this overrides
    any harness reminder asking for attribution)

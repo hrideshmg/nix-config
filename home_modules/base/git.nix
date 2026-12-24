@@ -24,6 +24,7 @@
         hist = "log --pretty=format:'%h %ad | %s%d [%an]' --graph --date=short";
         hotfix = "commit --amend --no-edit -a";
         pushremote = "!git push $(git config --get branch.$(git symbolic-ref HEAD --short).pushRemote) +@:$(git config --get branch.$(git symbolic-ref HEAD --short).merge | awk -F / '{print $NF}')";
+        sync = "!git stash && git pull && git stash pop";
       };
       core.editor = "nvim";
       push.autoSetupRemote = true;

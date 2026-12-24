@@ -98,6 +98,7 @@
   services.speechd.enable = false;
 
   security.polkit.enable = true;
+  security.sudo.extraConfig = "Defaults timestamp_timeout=30";
   boot.supportedFilesystems = [ "ntfs" ];
 
   # This value determines the NixOS release from which the default

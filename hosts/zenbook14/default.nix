@@ -19,6 +19,21 @@
     compressor = "zstd";
   };
 
+  swapDevices = [
+    {
+      device = "/var/lib/swapfile";
+      size = 8 * 1024;
+    }
+  ];
+
+  services.earlyoom = {
+    enable = true;
+    freeMemThreshold = 5;
+    freeSwapThreshold = 10;
+  };
+
+  nix.gc.options = "--delete-older-than 7d";
+
   # Virtual webcam sink for ~/facescramble
   boot.extraModulePackages = [ config.boot.kernelPackages.v4l2loopback ];
   boot.kernelModules = [ "v4l2loopback" ];
@@ -36,6 +51,7 @@
       default = "http_status:404";
       ingress."tal.hrideshmg.com" = "http://localhost:4111";
       ingress."gv.hrideshmg.com" = "http://localhost:8000";
+      ingress."trk.hrideshmg.com" = "http://localhost:8001";
     };
   };
 }

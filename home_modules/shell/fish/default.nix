@@ -11,7 +11,7 @@
       dev = "tmux new-session -s dev";
       devt = "tmux attach -t dev";
       devshell = "nix flake init -t github:hrideshmg/nix-templates --refresh";
-      rebuild = "rm -f $HOME/.claude/settings.json && nixos-rebuild switch --flake . --sudo";
+      rebuild = "sudo -v && rm -f $HOME/.claude/settings.json && nixos-rebuild switch --flake . --sudo";
     };
     functions = {
       de = {

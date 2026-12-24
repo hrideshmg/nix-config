@@ -12,6 +12,8 @@
     devenv
 
     # development
+    android-tools
+    azure-cli
     nodejs
     mprocs
     docker
