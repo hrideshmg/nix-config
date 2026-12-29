@@ -205,6 +205,9 @@ in
       # Transcripts are deleted after 30 days by default; keep a quarter so the
       # agent-audit script has history to compare against.
       cleanupPeriodDays = 90;
+      # Without this, 1M models compact near 400K. Set here because `rebuild`
+      # deletes settings.json, dropping anything saved with /autocompact.
+      autoCompactWindow = 1000000;
       env = {
         COMPUTER_USE_LINUX_BIN = "${computerUse}/bin/computer-use-linux";
         CLAUDE_CODE_DISABLE_SHIP = "1";
@@ -291,6 +294,10 @@ in
       }
     ];
   };
+
+  # makeClaudeSettingsWritable leaves a regular file here, which home-manager
+  # would otherwise refuse to overwrite on the next activation.
+  home.file."${config.programs.claude-code.configDir}/settings.json".force = true;
 
   home.activation.makeClaudeSettingsWritable = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
     if [ -L "$HOME/.claude/settings.json" ]; then

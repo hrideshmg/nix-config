@@ -80,6 +80,11 @@ in
     -- it back on the next press (also after you've switched away from it,
     -- which you shouldn't stay on: hidden on a real monitor it stops
     -- rendering and the agent stalls). Does nothing when offscreen mode is off.
+    -- Keeps the headless monitor off the numbered workspaces, and away from the
+    -- real monitors so the cursor can't cross onto it.
+    hl.workspace_rule({ workspace = "name:ocic-agent", monitor = "OCIC-HEADLESS", default = true })
+    hl.monitor({ output = "OCIC-HEADLESS", mode = "1920x1080@60", position = "-20000x20000", scale = 1 })
+
     hl.bind(mainMod .. " + G", function()
       local ws = hl.get_workspace("name:ocic-agent")
       if ws == nil or hl.get_monitor("OCIC-HEADLESS") == nil then return end
